@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Genre - Movie Gallery</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="nav-links">
+        <a href="index.html"><h1 class="movie-title">&#x1F4F9; MOVIE GALLERY</h1></a>
+        <a href="movies.html">Movies</a>
+        <a href="series.html">TV Shows</a>
+        <button id="genreBtn">Genres</button>
+            <div id="dropdown" class="dropdown hidden">
+              </div>
+               <div class="search-box">
+  <input type="text" class="search-input" placeholder="Search movies...">
+  <span class="search-btn">⌕</span></div>
+   <button class="user">&#x1F464;</button>
+        <a href="#">My List</a>
+       
+        
+      </div>
+    </nav>
+  </header>
+
+  <section class="top-rated-week">
+    <h1 id="genre-title" class="search-title">Genre</h1>
+
+    <div class="MOVIES container"></div>
+      <div class="page-buttons">
+      <button class="prev">prev</button>
+      <button class="next">next</button>
+    </div>
+  </section>
+ <dialog class="login-dialog">
+  <div class="login-container">
+  <button class="close-btn" type="button">✕</button>
+
+  <form class="login-form">
+    <h2>Login</h2>
+
+    <input type="text" placeholder="Username" required>
+    <input type="password" placeholder="Password" required>
+
+    <button type="submit">Login</button>
+  </form>
+</div>
+  </dialog>
+  <footer>
+    &copy; 2023 Movie Gallery. All rights reserved.
+    <nav class="nav-footer">
+      <a href="#">About Us</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Contact Us</a>
+    </nav>
+  </footer>
+
+  <script type="module" src="genres.js"></script>
+</body>
+</html>
