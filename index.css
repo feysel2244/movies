@@ -4,6 +4,10 @@ body {
   background: #111;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 nav {
   display: flex;
   align-items: center;
@@ -20,14 +24,16 @@ nav {
 }
 
 .nav-links {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(max-content, 1fr) auto auto minmax(24px, 1fr) auto auto auto auto;
+  grid-template-columns: minmax(max-content, 1fr) auto auto auto minmax(220px, 290px) auto auto;
   align-items: center;
   gap: 23px;
   width: 100%;
 }
 #genreBtn ,.user{
-  margin: 17px 0 20px;
+  position: relative;
+  margin: 0;
   padding: 10px 18px;
   color: white;
   background: #222;
@@ -43,12 +49,15 @@ nav {
   display: flex;
   flex-direction: column; /* vertical */
   gap: 8px;
-top:75px;
-left:480px;
+  top: calc(100% + 8px);
+  left: auto;
   position: absolute;
+  grid-column: 4;
+  justify-self: start;
   background: black;
   padding: 10px;
   border-radius: 10px;
+  z-index: 10;
 }
 
 .hidden {
@@ -71,34 +80,11 @@ left:480px;
   grid-column: 3;
 }
 
-.nav-links a:nth-child(4) {
-  grid-column: 5;
-}
-
-.nav-links a:nth-child(5) {
-  grid-column: 6;
-}
-
-.nav-links a:nth-child(6) {
-  grid-column: 7;
-}
-
-.nav-links a:nth-child(7) {
-  grid-column: 8;
-}
-.nav-links a:nth-child(8) {
-  grid-column: 9;
-}
-.nav-links a:nth-child(9) {
-  grid-column: 10;
-}
-
-
 .search-box {
   display: flex;
   align-items: center;
-
-  width: 290px;
+  width: 100%;
+  max-width: 290px;
   height: 46px;
 
   background: #1f1f1f;
@@ -218,18 +204,90 @@ left:480px;
 
 @media (max-width: 700px) {
   nav {
+    padding: 14px;
+  }
+
+  .nav-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .nav-links a:first-child {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .movie-title {
+    font-size: 18px;
+    white-space: normal;
+  }
+
+  .nav-links a,
+  #genreBtn,
+  .user {
+    justify-content: center;
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 8px;
+    font-size: 14px;
+  }
+
+  .search-box {
+    grid-column: 1 / -1;
+    order: 6;
+    max-width: none;
+    height: 42px;
+    border-radius: 8px;
+  }
+
+  .search-input {
+    min-width: 0;
+    font-size: 14px;
+  }
+
+  .search-btn {
+    width: 46px;
+  }
+
+  .dropdown {
+    top: 100%;
+    left: 0;
+    right: 0;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid #333;
+    border-radius: 8px;
+  }
+
+  .dropdown.hidden {
+    display: none;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 980px) {
+  nav {
     padding: 16px;
   }
 
   .nav-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
+    grid-template-columns: minmax(max-content, 1fr) auto auto auto minmax(180px, 1fr) auto auto;
+    gap: 12px;
   }
 
-  .nav-links a:first-child {
-    width: 100%;
-    margin-right: 0;
+  .nav-links a,
+  #genreBtn,
+  .user {
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 14px;
+  }
+
+  #genreBtn,
+  .user {
+    width: 72px;
   }
 }
 
@@ -375,6 +433,7 @@ h1{
 
 .genre {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 18px;
   padding: 24px;
@@ -490,6 +549,20 @@ footer{
   color:white;
   padding:60px 8% 24px;
 }
+
+.nav-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 0 0;
+  background: transparent;
+}
+
+.nav-footer a {
+  color: white;
+  text-decoration: none;
+}
 .footer-content{
   display:grid;
   grid-template-columns:1.4fr 0.8fr 1fr 0.8fr;
@@ -573,6 +646,77 @@ footer{
   }
 }
 @media (max-width: 600px){
+  .trending {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 22px;
+    margin: 14px;
+    padding: 22px;
+  }
+
+  .trending h1 {
+    font-size: 30px;
+  }
+
+  .trending-meta {
+    flex-wrap: wrap;
+  }
+
+  .trending img {
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+  }
+
+  .container {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .movie {
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .movie img {
+    height: auto;
+    aspect-ratio: 2 / 3;
+  }
+
+  .movie h2 {
+    font-size: 15px;
+  }
+
+  .movie p {
+    font-size: 13px;
+  }
+
+  .page-buttons {
+    gap: 12px;
+    padding: 0 14px;
+  }
+
+  .prev,
+  .next {
+    flex: 1;
+  }
+
+  .genre {
+    justify-content: stretch;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .genre > a {
+    flex: 1 1 130px;
+    min-width: 0;
+  }
+
+  .login-container {
+    width: min(320px, calc(100vw - 28px));
+  }
+
   footer{
     padding:50px 6% 22px;
   }
