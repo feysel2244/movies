@@ -214,14 +214,7 @@ nav {
   }
 
   .nav-links a:first-child {
-    grid-column: 1 / -1;
-    width: 100%;
-    margin-right: 0;
-  }
-
-  .movie-title {
-    font-size: 18px;
-    white-space: normal;
+    display: none;
   }
 
   .nav-links a,
@@ -234,12 +227,34 @@ nav {
     font-size: 14px;
   }
 
+  .nav-links a:nth-child(2) {
+    grid-column: 1;
+  }
+
+  .nav-links a:nth-child(3) {
+    grid-column: 2;
+  }
+
+  #genreBtn {
+    grid-column: 3;
+  }
+
   .search-box {
     grid-column: 1 / -1;
-    order: 6;
+    order: 2;
     max-width: none;
     height: 42px;
     border-radius: 8px;
+  }
+
+  .user {
+    grid-column: 1;
+    order: 3;
+  }
+
+  .nav-links a:last-child {
+    grid-column: 2 / -1;
+    order: 3;
   }
 
   .search-input {
@@ -252,10 +267,9 @@ nav {
   }
 
   .dropdown {
-    top: 100%;
-    left: 0;
-    right: 0;
+    position: static;
     grid-column: 1 / -1;
+    order: 1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     border: 1px solid #333;
